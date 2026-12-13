@@ -1,0 +1,1121 @@
+/* ==========================================================================
+   Vesper Design System — Liquid-Metal Navigation & Hero Infrastructure
+   ========================================================================== */
+
+:root {
+  --bg: #08090d;
+  --text: #ffffff;
+  --muted: #94a3b8;
+  --stat: #cbd5e1;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-soft: rgba(255, 255, 255, 0.08);
+
+  --logo: 15.5px;
+  --logo-mark: 22px;
+  --nav: 14px;
+  --nav-h: 40px;
+  --btn: 13.5px;
+  --btn-h: 40px;
+  --hero-btn-h: 42px;
+  --h1: 48px;
+  --lede: 15.5px;
+  --badge: 12.5px;
+  --stat-size: 13.5px;
+  --header-y: 22px;
+  --header-x: 40px;
+  --stats-x: 72px;
+  --stats-y: 36px;
+  --hero-gap: 85px;
+  --copy-max: 860px;
+  --lede-max: 470px;
+}
+
+/* Background & Body defaults */
+body {
+  background: #08090d;
+  background: var(--bg, #08090d);
+  color: #ffffff;
+  color: var(--text, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Film Grain */
+.vesper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION BAR (3-Column Liquid-Metal Architecture)
+   ========================================================================== */
+
+.vesper-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--header-y) var(--header-x) 10px;
+  z-index: 80;
+  background: transparent;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+}
+
+.vesper-header.scrolled {
+  background: rgba(24, 25, 30, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Left — Logo */
+.vesper-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--logo);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 90;
+}
+
+.vesper-logo svg {
+  width: var(--logo-mark);
+  height: var(--logo-mark);
+  flex-shrink: 0;
+}
+
+.vesper-logo-suffix {
+  font-weight: 400;
+  color: #9a9a9a;
+}
+
+/* Center — Liquid-Metal Nav Pills */
+.vesper-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+}
+
+.vesper-nav-pill {
+  height: var(--nav-h);
+  padding: 0 18px;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(198, 198, 198, 0.55);
+  background: linear-gradient(105deg, #050505 0%, #2a2a2a 48%, #4a4a4a 100%);
+  color: #f3f3f3;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--nav);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vesper-nav-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.vesper-nav-pill:hover {
+  border-color: rgba(235, 235, 235, 0.9);
+  background: linear-gradient(105deg, #111111 0%, #3a3a3a 45%, #6a6a6a 100%);
+  box-shadow: 0 0 18px rgba(200, 210, 230, 0.18);
+  color: #ffffff;
+}
+
+.vesper-nav-pill:hover::before {
+  transform: translateX(120%);
+}
+
+/* Right — Header CTA Actions */
+.vesper-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+  z-index: 90;
+}
+
+/* ==========================================================================
+   BUTTONS (Liquid-Glass Language)
+   ========================================================================== */
+
+.vesper-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--btn);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, filter 0.35s ease, transform 0.15s ease;
+}
+
+.vesper-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.vesper-btn:hover::after {
+  transform: translateX(130%);
+}
+
+/* Solid Liquid-Glass */
+.vesper-btn-solid {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+  color: #111111;
+  border: 1px solid #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.vesper-btn-solid:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f6ff 42%, #d5def2 100%);
+  border-color: #f2f6ff;
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 22px rgba(186, 208, 255, 0.35), 0 8px 18px rgba(255, 255, 255, 0.12);
+  color: #000000;
+}
+
+/* Ghost Button */
+.vesper-btn-ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.45) 50%, rgba(160, 175, 200, 0.08));
+  color: #ffffff;
+  border: 1px solid rgba(198, 198, 198, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.vesper-btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(210, 225, 255, 0.18), rgba(0, 0, 0, 0.35) 48%, rgba(180, 195, 220, 0.16));
+  border-color: rgba(220, 230, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 20px rgba(170, 200, 255, 0.22);
+}
+
+/* Hero Ghost (Stronger Frost) */
+.vesper-btn-ghost-hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.5) 46%, rgba(150, 170, 200, 0.1));
+  color: #ffffff;
+  border: 1px solid rgba(198, 198, 198, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.vesper-btn-ghost-hero:hover {
+  border-color: rgba(220, 230, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 24px rgba(170, 200, 255, 0.28);
+}
+
+/* Hero Sized Buttons */
+.vesper-hero-btn {
+  height: var(--hero-btn-h);
+  padding: 0 18px;
+}
+
+.vesper-hero-btn.vesper-btn-solid:hover {
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 26px rgba(186, 208, 255, 0.4), 0 8px 18px rgba(255, 255, 255, 0.14);
+}
+
+/* Mobile Burger Button */
+.vesper-burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(8, 8, 8, 0.55);
+  cursor: pointer;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  z-index: 95;
+}
+
+.vesper-burger span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: #ffffff;
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.vesper-burger:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.menu-open .vesper-burger span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+body.menu-open .vesper-burger span:nth-child(2) {
+  opacity: 0;
+}
+body.menu-open .vesper-burger span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Full-Screen Mobile Backdrop & Overlay */
+.vesper-menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(8, 8, 8, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+body.menu-open .vesper-menu-backdrop {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ==========================================================================
+   HERO SECTION (Bottom-Centered, Not Vertically Centered)
+   ========================================================================== */
+
+.vesper-hero-wrapper {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ==========================================================================
+   HERO TEXT BOX & SCROLLING FRAMING LINES
+   ========================================================================== */
+
+.hero-box-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Top Axis Guide Line extending up from the box */
+.hero-box-axis-top {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 70px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.25), transparent);
+  pointer-events: none;
+}
+
+.hero-box-axis-top::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 3px;
+  height: 24px;
+  background: #38bdf8;
+  border-radius: 999px;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: heroAxisLaserUp 4s ease-in-out infinite;
+}
+
+@keyframes heroAxisLaserUp {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-50px); opacity: 0; }
+}
+
+/* Bottom Axis Guide Line extending down from the box toward stats */
+.hero-box-axis-bottom {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  pointer-events: none;
+}
+
+.hero-box-axis-bottom::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 3px;
+  height: 20px;
+  background: #10b981;
+  border-radius: 999px;
+  box-shadow: 0 0 10px #10b981;
+  animation: heroAxisLaserDown 4.5s ease-in-out infinite 1.5s;
+}
+
+@keyframes heroAxisLaserDown {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
+
+/* Horizontal Flanking Guide Lines extending from box sides */
+.hero-box-flank-left {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+.hero-box-flank-left::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: 25px;
+  height: 3px;
+  background: linear-gradient(to left, #38bdf8, transparent);
+  border-radius: 999px;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: flankPulseLeft 3.5s ease-in-out infinite;
+}
+
+@keyframes flankPulseLeft {
+  0% { right: 0; opacity: 1; }
+  100% { right: 80px; opacity: 0; }
+}
+
+.hero-box-flank-right {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+.hero-box-flank-right::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 25px;
+  height: 3px;
+  background: linear-gradient(to right, #10b981, transparent);
+  border-radius: 999px;
+  box-shadow: 0 0 8px #10b981;
+  animation: flankPulseRight 3.5s ease-in-out infinite 1.2s;
+}
+
+@keyframes flankPulseRight {
+  0% { left: 0; opacity: 1; }
+  100% { left: 80px; opacity: 0; }
+}
+
+/* The Main Hero Text Box / Card */
+.hero-text-card {
+  position: relative;
+  width: 100%;
+  background: rgba(13, 17, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  padding: 52px 48px 48px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.04),
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    0 4px 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Specular Top Luminous Line */
+.hero-text-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.6) 25%,
+    #ffffff 50%,
+    rgba(16, 185, 129, 0.6) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+}
+
+/* Ambient inner subtle light glow */
+.hero-text-card-glow {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 180px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.08) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 70%);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* Precision Corner Reticle Brackets on the Box */
+.card-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.card-bracket-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+.card-bracket-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+.card-bracket-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+.card-bracket-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+
+/* Micro Telemetry Bar on the Box Header */
+.hero-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 580px;
+  margin-bottom: 22px;
+  padding: 0 4px;
+  font-family: monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hero-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: telemetryPulse 2s infinite;
+}
+
+@keyframes telemetryPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@media (max-width: 1024px) {
+  .hero-box-flank-left,
+  .hero-box-flank-right {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text-card {
+    padding: 38px 20px 34px;
+    border-radius: 20px;
+  }
+  .hero-card-meta {
+    font-size: 9px;
+  }
+}
+
+/* Mid-Centered Hero Area */
+.vesper-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 40px;
+  flex: 1;
+  min-height: 0;
+}
+
+.vesper-hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: var(--copy-max);
+  width: 100%;
+}
+
+/* Badge */
+.vesper-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #2a2a2a 0%, #171717 52%, #0a0a0a 100%);
+  color: #f2f2f2;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--badge);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.35);
+  animation: badgeLevitate 4s ease-in-out infinite;
+}
+
+@keyframes badgeLevitate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.vesper-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: badgeSweep 4.5s ease-in-out infinite 2s;
+  pointer-events: none;
+}
+
+@keyframes badgeSweep {
+  0% { transform: translateX(-100%); }
+  40%, 100% { transform: translateX(100%); }
+}
+
+.vesper-badge-star {
+  width: 18px;
+  height: 20px;
+  fill: #ffffff;
+  animation: starTwinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.15) rotate(4deg); opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75)); }
+}
+
+/* H1 Headline (Two Masked Lines) */
+.vesper-h1 {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--h1);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+}
+
+.vesper-headline-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.15em 0.14em;
+}
+
+.vesper-h1 em {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    120deg,
+    #9a9a9a 0%,
+    #ffffff 22%,
+    #38bdf8 38%,
+    #ffffff 54%,
+    #9a9a9a 78%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metallicTextSweep 7s ease-in-out infinite;
+}
+
+@keyframes metallicTextSweep {
+  0%, 15% {
+    background-position: 100% 50%;
+  }
+  50%, 65% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Lede */
+.vesper-lede {
+  max-width: var(--lede-max);
+  margin-top: 18px;
+  color: #9a9a9a;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--lede);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+/* Hero Actions */
+.vesper-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* ==========================================================================
+   STATS FOOTER (Dual-Pill, Download Tile, 3 Avatars)
+   ========================================================================== */
+
+.vesper-stats {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--stats-x) var(--stats-y);
+  padding-bottom: max(var(--stats-y), env(safe-area-inset-bottom));
+  color: var(--stat);
+}
+
+.vesper-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--stat-size);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.vesper-stat svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.vesper-stat-icon-wide {
+  width: 38px !important;
+  height: 21px !important;
+}
+
+/* ==========================================================================
+   ENTRANCE MOTION (Exact Delays & Bezier)
+   ========================================================================== */
+
+.appear {
+  opacity: 1;
+  animation-duration: 1.05s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--d, 0.08s);
+}
+
+.appear--scale { animation-name: in-scale; }
+.appear--soft { animation-name: in-soft; }
+.appear--mask { animation-name: in-mask; }
+.appear--pop { animation-name: in-pop; }
+.appear--btn { animation-name: in-btn; }
+.appear--side { animation-name: in-side; }
+.appear--stat { animation-name: in-stat; }
+
+.vesper-badge-star {
+  animation: in-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.vesper-h1 em {
+  animation: in-em 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+
+@keyframes in-scale {
+  0% { opacity: 0; transform: scale(0.84); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes in-soft {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes in-mask {
+  0% { opacity: 0; transform: translateY(40%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes in-pop {
+  0% { opacity: 0; transform: scale(0.9); }
+  70% { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes in-btn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes in-side {
+  0% { opacity: 0; transform: translateX(22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes in-stat {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes in-star {
+  0% { transform: scale(0.2) rotate(-50deg); opacity: 0; }
+  65% { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes in-em {
+  0% { opacity: 0.35; filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+.is-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .appear, .vesper-hero-photo, .vesper-h1 em, .vesper-badge-star {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Exact Specifications)
+   ========================================================================== */
+
+@media (min-width: 2560px) {
+  :root {
+    --h1: 88px;
+    --lede: 22px;
+    --header-x: 120px;
+    --stats-x: 160px;
+    --copy-max: 1280px;
+    --lede-max: 680px;
+  }
+}
+
+@media (min-width: 1920px) and (max-width: 2559px) {
+  :root {
+    --logo: 18px;
+    --logo-mark: 26px;
+    --nav: 16px;
+    --nav-h: 48px;
+    --btn: 16px;
+    --btn-h: 48px;
+    --hero-btn-h: 52px;
+    --h1: 76px;
+    --lede: 20px;
+    --badge: 14.5px;
+    --stat-size: 16px;
+    --header-y: 32px;
+    --header-x: 80px;
+    --stats-x: 120px;
+    --stats-y: 52px;
+    --copy-max: 1120px;
+    --lede-max: 620px;
+  }
+  .vesper-nav { gap: 10px; }
+  .vesper-nav-pill { padding: 0 22px; }
+  .vesper-btn { padding: 0 22px; }
+  .vesper-badge { padding: 10px 15px; }
+  .vesper-stat-icon-wide { width: 48px !important; height: 26px !important; }
+}
+
+@media (min-width: 1600px) and (max-width: 1919px) {
+  :root {
+    --logo: 17px;
+    --logo-mark: 24px;
+    --nav: 15px;
+    --nav-h: 44px;
+    --btn: 15px;
+    --btn-h: 44px;
+    --hero-btn-h: 48px;
+    --h1: 64px;
+    --lede: 18px;
+    --badge: 13.5px;
+    --stat-size: 15px;
+    --header-y: 28px;
+    --header-x: 64px;
+    --stats-x: 96px;
+    --stats-y: 44px;
+    --copy-max: 980px;
+    --lede-max: 540px;
+  }
+  .vesper-nav-pill { padding: 0 20px; }
+  .vesper-badge { margin-bottom: 26px; }
+  .vesper-lede { margin-top: 22px; }
+  .vesper-hero-actions { margin-top: 30px; gap: 12px; }
+  .vesper-stat svg { width: 22px; height: 22px; }
+  .vesper-stat-icon-wide { width: 45px !important; height: 24px !important; }
+}
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :root {
+    --h1: 54px;
+    --lede: 16px;
+    --header-x: 48px;
+    --stats-x: 80px;
+    --copy-max: 900px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1279px) {
+  :root {
+    --logo: 15px;
+    --nav: 13px;
+    --nav-h: 36px;
+    --btn: 13px;
+    --btn-h: 38px;
+    --hero-btn-h: 40px;
+    --h1: 42px;
+    --lede: 15px;
+    --badge: 12px;
+    --stat-size: 12.5px;
+    --header-y: 16px;
+    --header-x: 28px;
+    --stats-x: 36px;
+    --stats-y: 28px;
+    --hero-gap: 64px;
+    --copy-max: 760px;
+    --lede-max: 440px;
+  }
+  .vesper-nav-pill { padding: 0 14px; }
+  .vesper-badge { margin-bottom: 16px; }
+  .vesper-lede { margin-top: 14px; }
+  .vesper-hero-actions { margin-top: 20px; }
+}
+
+@media (min-width: 901px) and (max-height: 850px) {
+  :root {
+    --header-y: 14px;
+    --stats-y: 24px;
+    --hero-gap: 48px;
+    --h1: 40px;
+  }
+  .vesper-badge { margin-bottom: 12px; }
+  .vesper-lede { margin-top: 12px; }
+  .vesper-hero-actions { margin-top: 16px; }
+}
+
+@media (min-width: 901px) and (max-height: 720px) {
+  :root {
+    --h1: 34px;
+    --lede: 14px;
+    --hero-gap: 32px;
+    --stats-y: 18px;
+    --nav-h: 30px;
+    --btn-h: 34px;
+    --hero-btn-h: 36px;
+  }
+  .vesper-badge { margin-bottom: 8px; }
+}
+
+/* Mobile (<= 900px) */
+@media (max-width: 900px) {
+  :root {
+    --logo: 16px;
+    --btn: 15px;
+    --btn-h: 46px;
+    --hero-btn-h: 48px;
+    --h1: 36px;
+    --lede: 16.5px;
+    --badge: 13.5px;
+    --stat-size: 15px;
+    --header-y: 16px;
+    --header-x: 18px;
+    --stats-x: 20px;
+    --stats-y: 28px;
+    --hero-gap: 36px;
+  }
+
+  .vesper-header {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    padding-top: max(var(--header-y), env(safe-area-inset-top));
+  }
+
+  .vesper-logo, .vesper-header-actions, .vesper-burger {
+    z-index: 95;
+  }
+
+  .vesper-burger {
+    display: flex;
+  }
+
+  .vesper-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 96px 22px 32px;
+    padding-top: max(96px, calc(env(safe-area-inset-top) + 88px));
+    background: transparent;
+  }
+
+  body.menu-open .vesper-nav {
+    display: flex;
+  }
+
+  .vesper-nav-pill {
+    width: 100%;
+    height: 56px;
+    font-size: 19px;
+    border-radius: 10px;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  .vesper-hero {
+    padding: 60px 20px 40px;
+    align-items: center;
+  }
+
+  .vesper-hero-copy {
+    max-width: 100%;
+  }
+
+  .vesper-lede {
+    max-width: 100%;
+  }
+
+  .vesper-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Small Mobile (<= 560px) */
+@media (max-width: 560px) {
+  :root {
+    --h1: 34px;
+    --lede: 16px;
+    --header-x: 16px;
+  }
+  .vesper-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .vesper-hero-actions .vesper-btn {
+    width: 100%;
+  }
+}
